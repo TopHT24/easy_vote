@@ -34,7 +34,7 @@ public class VoteModelTest {
         observateurVote = Mockito.mock(ObservateurVote.class);
         obama = new Candidate("obama");
         nixon = new Candidate("nixon");
-        harry = new Citizen("Harry", "M", 21);
+        harry = new Citizen("Harry", "M", 21, "TEST-HARRY");
     }
 
     /**
@@ -243,7 +243,7 @@ public class VoteModelTest {
     @Test
     public void ajouterCitoyen() {
         model.ajouterObservateur(observateurVote);
-        Citizen harry = new Citizen("Harry", "M", 30);
+        Citizen harry = new Citizen("Harry", "M", 30, "TEST-HARRY");
 
         model.ajouterCitoyen(harry);
 
@@ -257,7 +257,7 @@ public class VoteModelTest {
      */
     @Test
     public void citoyenMineurIgnore() {
-        Citizen thomas = new Citizen("Thomas", "M", 16);
+        Citizen thomas = new Citizen("Thomas", "M", 16, "TEST-THOMAS");
         model.ajouterCitoyen(thomas);
         assertThat(model.getCitoyens().size(), is(0));
     }

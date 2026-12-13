@@ -20,8 +20,8 @@ public class App extends Application {
                 new File("citoyens"));
         VoteController controller = new VoteController(model);
 
-        new JfxView(stage, 600, 800, model, controller, true);
-        new JfxView(new Stage(), 400, 400, model, controller, false);
+        new JfxView(stage, 600, 800, model, controller, true).show();
+        new JfxView(new Stage(), 400, 400, model, controller, false).show();
     }
 
     /**

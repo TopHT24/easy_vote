@@ -11,7 +11,9 @@ import javafx.stage.Stage;
 /**
  * Fenetre de l'application : administrateur ou electeur.
  */
-public class JfxView {
+public class JfxView implements ShowView {
+    private final Stage stage;
+    private final Scene scene;
 
     /**
      * Cree une fenetre de l'application.
@@ -21,6 +23,7 @@ public class JfxView {
     public JfxView(final Stage stage, final int width, final int height,
             final VoteModel model, final VoteController controller,
             final boolean administrateur) {
+        this.stage = stage;
 
         VBox root = new VBox();
         if (administrateur) {
@@ -30,14 +33,18 @@ public class JfxView {
         } else {
             stage.setTitle("Vote - Electeur");
         }
-            root.getChildren().addAll(
-                    new TitledPane("Voting", new VotingPane(model, controller, administrateur)),
-                    new TitledPane("Results", new ResultPane(model)),
-                    new TitledPane("Results Chart", new ResultChart(model)));
+        root.getChildren().addAll(
+                new TitledPane("Voting", new VotingPane(model, controller, administrateur)),
+                new TitledPane("Results", new ResultPane(model)),
+                new TitledPane("Results Chart", new ResultChart(model)));
 
         ScrollPane scrollPane = new ScrollPane(root);
         scrollPane.setFitToWidth(true);
-        Scene scene = new Scene(scrollPane, width, height);
+        scene = new Scene(scrollPane, width, height);
+    }
+
+    @Override
+    public void show() {
         stage.setScene(scene);
         stage.show();
     }

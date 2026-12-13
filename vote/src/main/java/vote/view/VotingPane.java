@@ -42,9 +42,8 @@ public class VotingPane extends VBox implements ObservateurVote {
         getChildren().clear();
 
         if (lectureSeule && (model.getEtat().peutVoter() || model.getEtat().peutVoirResultats())) {
-            getChildren().add( new Label("Vote en cours!"));
-        }
-        else {
+            getChildren().add(new Label("Vote en cours!"));
+        } else {
             for (Citizen citoyen : model.getCitoyens()) {
                 getChildren().add(creerBoutonsCitoyen(citoyen));
             }

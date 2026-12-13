@@ -24,6 +24,7 @@ public class CitizenBuilderTest {
         assertThat(citoyen.getName(), is("Alice"));
         assertThat(citoyen.getSex(), is("F"));
         assertThat(citoyen.getAge(), is(22));
+        assertThat(citoyen.getCode(), is("TEST-ALICE"));
     }
 
     /**
@@ -39,6 +40,7 @@ public class CitizenBuilderTest {
         assertThat(citoyen.getName(), is("Bob"));
         assertThat(citoyen.getSex(), is("M"));
         assertThat(citoyen.getAge(), is(27));
+        assertThat(citoyen.getCode(), is("TEST-BOB"));
     }
 
 }

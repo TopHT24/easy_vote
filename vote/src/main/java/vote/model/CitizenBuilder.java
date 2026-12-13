@@ -42,7 +42,8 @@ public class CitizenBuilder {
         }
     
         Citizen a = new Citizen((String) map.get("name"),
-                (String) map.get("sex"), (int) map.get("age"));
+                (String) map.get("sex"), (int) map.get("age"),
+                (String) map.get("code"));
 
         return a;
     }

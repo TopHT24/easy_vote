@@ -19,7 +19,7 @@ public class ModeleEtatTest {
     void setUp() {
         model = new VoteModel();
         julie = new Candidate("Julie");
-        alice = new Citizen("Alice", "F", 22);
+        alice = new Citizen("Alice", "F", 22, "TEST-ALICE");
         model.ajouterCitoyen(alice);
     }
     /** En preparation, un vote est refuse. */

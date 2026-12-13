@@ -107,9 +107,9 @@ public class EnsembleVotesTest {
     public void trouverLesGagnants() {
         votes.voter(rony, john);
         votes.voter(miriam, putnik);
-        votes.voter(new Citizen("Wu", "M", 41), john);
+        votes.voter(new Citizen("Wu", "M", 41, "TEST-WU"), john);
         votes.voter(chang, putnik);
-        votes.voter(new Citizen("Bob", "M", 43), donald);
+        votes.voter(new Citizen("Bob", "M", 43, "TEST-BOB"), donald);
 
         Set<Candidate> gagnant = votes.getGagnants(candidats);
 
