@@ -7,6 +7,7 @@ import vote.model.ObservateurVote;
 import vote.model.VoteModel;
 import javafx.scene.control.Button;
 import javafx.scene.control.RadioButton;
+import javafx.scene.control.Label;
 import javafx.scene.control.TitledPane;
 import javafx.scene.control.Tooltip;
 import javafx.scene.layout.VBox;
@@ -39,9 +40,16 @@ public class VotingPane extends VBox implements ObservateurVote {
     @Override
     public void update() {
         getChildren().clear();
-        for (Citizen citoyen : model.getCitoyens()) {
-            getChildren().add(creerBoutonsCitoyen(citoyen));
+
+        if (lectureSeule && (model.getEtat().peutVoter() || model.getEtat().peutVoirResultats())) {
+            getChildren().add( new Label("Vote en cours!"));
         }
+        else {
+            for (Citizen citoyen : model.getCitoyens()) {
+                getChildren().add(creerBoutonsCitoyen(citoyen));
+            }
+        }
+        
     }
 
     /**
@@ -70,7 +78,7 @@ public class VotingPane extends VBox implements ObservateurVote {
             bouton.setSelected(candidat == coche);
             bouton.setDisable(!peutVoter);
             if (lectureSeule) {
-                bouton.setMouseTransparent(true);
+                bouton.setDisable(true);
             }
             bouton.setOnAction(e -> controller.choisir(citoyen, candidat));
             bouton.setTooltip(toolTip);

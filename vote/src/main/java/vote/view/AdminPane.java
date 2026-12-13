@@ -54,7 +54,7 @@ public class AdminPane extends VBox implements ObservateurVote {
             public void handle(final ActionEvent event) {
                 String text = textField.getText().trim();
                 if (text.equals("")) {
-                    return; // Do nothing
+                    return; 
                 }
                 controller.ajouterCandidat(text);
                 textField.setText("");
@@ -89,6 +89,9 @@ public class AdminPane extends VBox implements ObservateurVote {
     /** Le modele a change : on reaffiche la liste des candidats. */
     @Override
     public void update() {
+        boolean votesDispo = model.getEtat().peutVoter();
+        boolean resultatsDispo = model.getEtat().peutVoirResultats();
+
         listeCandidats.getChildren().clear();
         HBox box = new HBox();
 

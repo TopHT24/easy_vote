@@ -30,10 +30,10 @@ public class JfxView {
         } else {
             stage.setTitle("Vote - Electeur");
         }
-        root.getChildren().addAll(
-                new TitledPane("Voting", new VotingPane(model, controller, administrateur)),
-                new TitledPane("Results", new ResultPane(model)),
-                new TitledPane("Results Chart", new ResultChart(model)));
+            root.getChildren().addAll(
+                    new TitledPane("Voting", new VotingPane(model, controller, administrateur)),
+                    new TitledPane("Results", new ResultPane(model)),
+                    new TitledPane("Results Chart", new ResultChart(model)));
 
         ScrollPane scrollPane = new ScrollPane(root);
         scrollPane.setFitToWidth(true);
