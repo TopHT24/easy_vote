@@ -1,5 +1,8 @@
 package vote.model;
 
+/**
+ * Administrateur de l'election.
+ */
 public class Admin {
     private final String name;
     private final String code;

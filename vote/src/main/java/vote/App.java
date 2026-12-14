@@ -1,9 +1,14 @@
 package vote;
 
+import vote.auth.CodeAuth;
+import vote.auth.StrategieAuth;
+import vote.controller.AuthController;
 import vote.controller.VoteController;
+import vote.model.Admin;
+import vote.model.AdminBuilder;
 import vote.model.FabriqueModele;
 import vote.model.VoteModel;
-import vote.view.JfxView;
+import vote.view.LoginView;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
@@ -20,8 +25,12 @@ public class App extends Application {
                 new File("citoyens"));
         VoteController controller = new VoteController(model);
 
-        new JfxView(stage, 600, 800, model, controller, true).show();
-        new JfxView(new Stage(), 400, 400, model, controller, false).show();
+        Admin admin = new AdminBuilder(new File("admin/admin.yaml")).build();
+        StrategieAuth auth = new CodeAuth(model, admin.getCode());
+        AuthController authController = new AuthController(auth);
+
+        new LoginView(stage, model, controller, authController).show();
+        new LoginView(new Stage(), model, controller, authController).show();
     }
 
     /**
