@@ -16,7 +16,7 @@ public class LoginView implements ShowView {
     private final VoteModel model;
     private final VoteController controller;
     private final Scene sceneConnexion;
-    private ShowView jfxView;
+    private JfxView jfxView;
 
     /**
      * @param stage la fenetre ou on affiche la connexion puis le vote.
@@ -46,7 +46,7 @@ public class LoginView implements ShowView {
 
     /**
      * Cree la fenetre qui correspond au role, puis l'affiche.
-     * @param personne:la personne connectee et authorisee a accéder aux resources.
+     * @param personne: la personne connectee et authorisee a accéder aux resources.
      */
     public void ouvrirVue(final Authorized personne) {
         if (personne.getRole() == Role.ADMIN) {
@@ -54,6 +54,12 @@ public class LoginView implements ShowView {
         } else if (personne.getRole() == Role.ELECTEUR) {
             jfxView = new JfxView(stage, 400, 400, model, controller, false, personne.getCitizen());
         }
+        jfxView.setOnDeconnexion(this::deconnecter);
+        show();
+    }
+
+    private void deconnecter() {
+        jfxView = null;
         show();
     }
 }

@@ -8,6 +8,10 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TitledPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.control.Button;
+import javafx.scene.layout.HBox;
 
 /**
  * Fenetre de l'application : administrateur ou electeur.
@@ -15,6 +19,8 @@ import javafx.stage.Stage;
 public class JfxView implements ShowView {
     private final Stage stage;
     private final Scene scene;
+    private final Button deconnexion = new Button("Se deconnecter");
+
 
     /**
      * Cree une fenetre de l'application.
@@ -27,6 +33,12 @@ public class JfxView implements ShowView {
         this.stage = stage;
 
         VBox root = new VBox();
+
+        HBox barre = new HBox(deconnexion);
+        barre.setAlignment(Pos.CENTER_RIGHT);
+        barre.setPadding(new Insets(5));
+        root.getChildren().add(barre);
+
         if (administrateur) {
             stage.setTitle("Vote - Administrateur");
             root.getChildren().add(new TitledPane("Administration",
@@ -44,6 +56,13 @@ public class JfxView implements ShowView {
         ScrollPane scrollPane = new ScrollPane(root);
         scrollPane.setFitToWidth(true);
         scene = new Scene(scrollPane, width, height);
+    }
+
+    /**
+     * @param action ce qu'il faut faire quand la personne se deconnecte.
+     */
+    public void setOnDeconnexion(final Runnable action) {
+        deconnexion.setOnAction(e -> action.run());
     }
 
     @Override

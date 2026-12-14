@@ -59,6 +59,7 @@ public class LoginPane extends VBox {
                 if (personne.getRole() == Role.NOT_FOUND) {
                     erreur.setText("Code incorrect.");
                 } else {
+                    erreur.setText("");
                     loginView.ouvrirVue(personne);
                 }
             }
