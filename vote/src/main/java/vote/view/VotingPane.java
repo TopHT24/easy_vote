@@ -21,6 +21,7 @@ public class VotingPane extends VBox implements ObservateurVote {
     private final VoteModel model;
     private final VoteController controller;
     private final boolean lectureSeule;
+    private final Citizen citoyenConnecte;
 
     /**
      * @param model le modele, ou on lit les citoyens et les candidats.
@@ -28,11 +29,13 @@ public class VotingPane extends VBox implements ObservateurVote {
      * @param lectureSeule vrai si cette fenetre peut seulement regarder les votes.
      */
     public VotingPane(final VoteModel model, final VoteController controller,
-            final boolean lectureSeule) {
+            final boolean lectureSeule, final Citizen citoyenConnecte) {
         this.model = model;
         this.controller = controller;
         this.lectureSeule = lectureSeule;
+        this.citoyenConnecte = citoyenConnecte;
         model.ajouterObservateur(this);
+        
         update();
     }
 
@@ -43,6 +46,8 @@ public class VotingPane extends VBox implements ObservateurVote {
 
         if (lectureSeule && (model.getEtat().peutVoter() || model.getEtat().peutVoirResultats())) {
             getChildren().add(new Label("Vote en cours!"));
+        }  else if (citoyenConnecte != null) {
+            getChildren().add(creerBoutonsCitoyen(citoyenConnecte));
         } else {
             for (Citizen citoyen : model.getCitoyens()) {
                 getChildren().add(creerBoutonsCitoyen(citoyen));
@@ -76,9 +81,11 @@ public class VotingPane extends VBox implements ObservateurVote {
             RadioButton bouton = new RadioButton(candidat.toString());
             bouton.setSelected(candidat == coche);
             bouton.setDisable(!peutVoter);
+
             if (lectureSeule) {
                 bouton.setDisable(true);
             }
+
             bouton.setOnAction(e -> controller.choisir(citoyen, candidat));
             bouton.setTooltip(toolTip);
             boutons.getChildren().add(bouton);

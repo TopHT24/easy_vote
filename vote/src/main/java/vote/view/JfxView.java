@@ -1,6 +1,7 @@
 package vote.view;
 
 import vote.controller.VoteController;
+import vote.model.Citizen;
 import vote.model.VoteModel;
 import javafx.scene.Scene;
 import javafx.scene.control.ScrollPane;
@@ -22,7 +23,7 @@ public class JfxView implements ShowView {
      */
     public JfxView(final Stage stage, final int width, final int height,
             final VoteModel model, final VoteController controller,
-            final boolean administrateur) {
+            final boolean administrateur, final Citizen citizen) {
         this.stage = stage;
 
         VBox root = new VBox();
@@ -34,7 +35,9 @@ public class JfxView implements ShowView {
             stage.setTitle("Vote - Electeur");
         }
         root.getChildren().addAll(
-                new TitledPane("Voting", new VotingPane(model, controller, administrateur)),
+                new TitledPane("Voting", new VotingPane(
+                    model, controller, administrateur, citizen)
+                ),
                 new TitledPane("Results", new ResultPane(model)),
                 new TitledPane("Results Chart", new ResultChart(model)));
 

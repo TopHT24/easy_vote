@@ -1,6 +1,6 @@
 package vote.controller;
 
-import vote.auth.Role;
+import vote.auth.Authorized;
 import vote.auth.StrategieAuth;
 
 /**
@@ -20,7 +20,7 @@ public class AuthController {
      * @param code le code tape par l'utilisateur.
      * @return le role de la personne qui se connecte.
      */
-    public Role connecter(final String code) {
+    public Authorized connecter(final String code) {
         return auth.check(code);
     }
 }

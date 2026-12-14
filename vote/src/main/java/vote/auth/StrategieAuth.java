@@ -9,5 +9,5 @@ public interface StrategieAuth {
      * @param code le code tape par la personne.
      * @return le role qui correspond au code.
      */
-    Role check(String code);
+    Authorized check(String code);
 }

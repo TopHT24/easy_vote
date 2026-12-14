@@ -20,22 +20,22 @@ public class CodeAuth implements StrategieAuth {
     }
 
     @Override
-    public Role check(final String code) {
+    public Authorized check(final String code) {
         if (code == null || code.isBlank()) {
-            return Role.NOT_FOUND;
+            return new Authorized(Role.NOT_FOUND, null);
         }
         if (code.equals(codeAdmin)) {
-            return Role.ADMIN;
+            return new Authorized(Role.ADMIN, null);
         }
 
         for (Citizen electeur : model.getCitoyens()) {
             String codeCitoyen = electeur.getCode();
 
             if (code.equals(codeCitoyen)) {
-                return Role.ELECTEUR;
+                return new Authorized(Role.ELECTEUR, electeur);
             }
         }
 
-        return Role.NOT_FOUND;
+        return new Authorized(Role.NOT_FOUND, null);
     }
 }

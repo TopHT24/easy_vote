@@ -1,5 +1,6 @@
 package vote.view;
 
+import vote.auth.Authorized;
 import vote.auth.Role;
 import vote.controller.AuthController;
 import vote.controller.VoteController;
@@ -45,14 +46,13 @@ public class LoginView implements ShowView {
 
     /**
      * Cree la fenetre qui correspond au role, puis l'affiche.
-     *
-     * @param role le role de la personne connectee.
+     * @param personne:la personne connectee et authorisee a accéder aux resources.
      */
-    public void ouvrirVue(final Role role) {
-        if (role == Role.ADMIN) {
-            jfxView = new JfxView(stage, 600, 800, model, controller, true);
-        } else if (role == Role.ELECTEUR) {
-            jfxView = new JfxView(stage, 400, 400, model, controller, false);
+    public void ouvrirVue(final Authorized personne) {
+        if (personne.getRole() == Role.ADMIN) {
+            jfxView = new JfxView(stage, 600, 800, model, controller, true, null);
+        } else if (personne.getRole() == Role.ELECTEUR) {
+            jfxView = new JfxView(stage, 400, 400, model, controller, false, personne.getCitizen());
         }
         show();
     }

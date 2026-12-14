@@ -1,5 +1,6 @@
 package vote.view;
 
+import vote.auth.Authorized;
 import vote.auth.Role;
 import vote.controller.AuthController;
 import javafx.event.ActionEvent;
@@ -54,11 +55,11 @@ public class LoginPane extends VBox {
                 field.setText("");
                 field.requestFocus();
 
-                Role role = controller.connecter(input);
-                if (role == Role.NOT_FOUND) {
+                Authorized personne = controller.connecter(input);
+                if (personne.getRole() == Role.NOT_FOUND) {
                     erreur.setText("Code incorrect.");
                 } else {
-                    loginView.ouvrirVue(role);
+                    loginView.ouvrirVue(personne);
                 }
             }
         };
